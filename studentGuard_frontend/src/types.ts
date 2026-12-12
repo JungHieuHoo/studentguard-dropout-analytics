@@ -212,3 +212,52 @@ export interface HistogramBin {
   counts: Record<string, number>;
 }
 
+export interface AIChatTurn {
+  role: 'user' | 'model';
+  text: string;
+}
+
+export type AIActionType =
+  | 'chat'
+  | 'intervention_plan'
+  | 'outreach_email'
+  | 'counseling_script'
+  | 'institutional_report';
+
+export interface AIChatRequest {
+  message: string;
+  student_code?: string | null;
+  action_type?: AIActionType;
+  history: AIChatTurn[];
+}
+
+export interface AIChatResponse {
+  reply: string;
+  mode: 'student_case' | 'institutional';
+  student_code?: string | null;
+  model_used: string;
+}
+
+export interface AIStatusResponse {
+  configured: boolean;
+  model: string;
+  knowledge_files: {
+    eda_summary: boolean;
+    model_comparison: boolean;
+    quality_report: boolean;
+  };
+}
+
+export interface AISuggestedStudent {
+  student_code: string;
+  target?: string | null;
+  sem1_gpa: number;
+  sem2_gpa: number;
+  sem1_approved: number;
+  sem1_enrolled: number;
+  tuition_up_to_date: boolean;
+  debtor: boolean;
+  scholarship_holder: boolean;
+  latest_risk_level?: string | null;
+  latest_risk_score?: number | null;
+}

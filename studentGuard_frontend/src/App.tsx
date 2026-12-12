@@ -11,6 +11,7 @@ import { StudentDetailPage } from './pages/StudentDetailPage';
 import { PredictPage } from './pages/PredictPage';
 import { PredictionHistoryPage } from './pages/PredictionHistoryPage';
 import { UsersPage } from './pages/UsersPage';
+import { AIAssistantPage } from './pages/AIAssistantPage';
 
 const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { token, loading } = useAuth();
@@ -63,6 +64,7 @@ export const App: React.FC = () => {
               <Route path="students/:code" element={<StudentDetailPage />} />
               <Route path="predict" element={<PredictPage />} />
               <Route path="predictions" element={<PredictionHistoryPage />} />
+              <Route path="ai-assistant" element={<AIAssistantPage />} />
               <Route path="users" element={<UsersPage />} />
             </Route>
             <Route path="*" element={<Navigate to="/" replace />} />

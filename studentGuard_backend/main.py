@@ -194,3 +194,9 @@ def get_prediction_history(
 # ==========================================
 from extended_api import router as extended_router
 app.include_router(extended_router)
+
+# ==========================================
+# 5. AI ASSISTANT API (Gemini Copilot) - see ai_assistant.py
+# ==========================================
+from ai_assistant import router as ai_router
+app.include_router(ai_router)

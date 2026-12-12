@@ -24,6 +24,7 @@ import {
   LogoutOutlined,
   MenuFoldOutlined,
   MenuUnfoldOutlined,
+  RobotOutlined,
   SearchOutlined,
   SolutionOutlined,
   TeamOutlined,
@@ -108,6 +109,7 @@ export const AppLayout: React.FC = () => {
     if (p.startsWith('/students')) return '/students';
     if (p.startsWith('/predict') && !p.startsWith('/predictions')) return '/predict';
     if (p.startsWith('/predictions')) return '/predictions';
+    if (p.startsWith('/ai-assistant')) return '/ai-assistant';
     if (p.startsWith('/users')) return '/users';
     return '/';
   })();
@@ -132,6 +134,11 @@ export const AppLayout: React.FC = () => {
       key: '/predictions',
       icon: <HistoryOutlined />,
       label: 'Prediction Logs',
+    },
+    {
+      key: '/ai-assistant',
+      icon: <RobotOutlined />,
+      label: 'AI Assistant',
     },
     ...(user?.role === 'Admin'
       ? [
